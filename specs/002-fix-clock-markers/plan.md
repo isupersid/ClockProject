@@ -257,6 +257,53 @@ Expected task categories:
 5. Cross-browser Testing
 6. Documentation Updates
 
+## Implementation Notes
+
+### Actual Implementation (2026-01-16)
+
+**Final Solution:**
+The bug was fixed by correcting both the CSS positioning and transform-origin calculation, along with fixing the bold marker selector.
+
+**Changes Made:**
+
+1. **CSS Positioning** (`src/styles/main.css` lines 214-216):
+   ```css
+   .clock-marker {
+     top: 0;  /* Position at top edge of clock face */
+     left: 50%;  /* Center horizontally */
+     transform-origin: center calc(var(--clock-size) / 2 - 4px);  /* Rotation point at clock center */
+   }
+   ```
+
+2. **Bold Marker Selector** (`src/styles/main.css` line 219):
+   ```css
+   .clock-marker:nth-child(3n+1)  /* Changed from 3n to select 12, 3, 6, 9 o'clock positions */
+   ```
+
+3. **JavaScript Transform** (`src/components/Clock.ts` line 59):
+   ```typescript
+   marker.style.transform = `translateX(-50%) rotate(${i * 30}deg)`;
+   // Center horizontally, then rotate around transform-origin point (clock center)
+   ```
+
+**Key Insights:**
+- The `transform-origin` must point from the marker position to the clock center for rotation to work correctly
+- With `top: 0` positioning and `transform-origin: center calc(var(--clock-size) / 2 - 4px)`, markers rotate around the clock center while staying at the perimeter
+- The 4px offset accounts for border and spacing to eliminate gaps
+- Bold markers needed `:nth-child(3n+1)` not `(3n)` to align with 12, 3, 6, 9 positions
+
+**Variations from Plan:**
+- Initial attempts used `top: 50%` with complex `translateY` chains - this was overly complex
+- The simpler `top: 0` approach with correct `transform-origin` calculation proved more maintainable
+- Required three iterations to get the transform order and positioning correct
+
+**Commits:**
+- `c1ff28c`: Initial failing tests (TDD red phase)
+- `324f5ff`, `3eaa299`, `66b3961`: Multiple fix attempts with incorrect approaches
+- `c4ada30`: Correct fix with proper transform-origin calculation
+- `e9f78b6`: Gap elimination and positioning refinement
+- `7d0bf39`: Bold marker selector fix
+
 ## Post-Implementation Validation
 
 After implementation, verify:
