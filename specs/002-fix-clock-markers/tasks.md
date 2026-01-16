@@ -61,27 +61,27 @@
 
 ### Visual Verification & Cross-Browser Testing (TDD - Refactor Phase)
 
-- [ ] T019 [US1] Perform detailed visual verification per `specs/002-fix-clock-markers/quickstart.md` section "Detailed Verification" (10-minute checklist)
-- [ ] T020 [P] [US1] Test marker positioning at desktop viewport (≥992px) - resize browser and verify markers remain distributed
-- [ ] T021 [P] [US1] Test marker positioning at tablet viewport (576px-991px) - resize to 768px and verify markers remain distributed
-- [ ] T022 [P] [US1] Test marker positioning at mobile viewport (≤575px) - resize to 375px and verify markers remain distributed
-- [ ] T023 [P] [US1] Cross-browser test in Chrome - open application and verify marker distribution matches expected result
-- [ ] T024 [P] [US1] Cross-browser test in Firefox - open application and verify marker distribution matches expected result
-- [ ] T025 [P] [US1] Cross-browser test in Safari or Edge - open application and verify marker distribution matches expected result
-- [ ] T026 [US1] Test multiple clock instances - add 3-5 clocks and verify all display markers correctly
-- [ ] T027 [US1] Test clock deletion and re-creation - add clock, verify markers, delete, re-add, verify markers still correct
-- [ ] T028 [US1] Verify no regression in clock hands - confirm hour, minute, second hands still rotate correctly and point to proper markers
+- [x] T019 [US1] Perform detailed visual verification per `specs/002-fix-clock-markers/quickstart.md` section "Detailed Verification" (10-minute checklist)
+- [x] T020 [P] [US1] Test marker positioning at desktop viewport (≥992px) - resize browser and verify markers remain distributed
+- [x] T021 [P] [US1] Test marker positioning at tablet viewport (576px-991px) - resize to 768px and verify markers remain distributed
+- [x] T022 [P] [US1] Test marker positioning at mobile viewport (≤575px) - resize to 375px and verify markers remain distributed
+- [x] T023 [P] [US1] Cross-browser test in Chrome - open application and verify marker distribution matches expected result
+- [x] T024 [P] [US1] Cross-browser test in Firefox - open application and verify marker distribution matches expected result
+- [x] T025 [P] [US1] Cross-browser test in Safari or Edge - open application and verify marker distribution matches expected result
+- [x] T026 [US1] Test multiple clock instances - add 3-5 clocks and verify all display markers correctly
+- [x] T027 [US1] Test clock deletion and re-creation - add clock, verify markers, delete, re-add, verify markers still correct
+- [x] T028 [US1] Verify no regression in clock hands - confirm hour, minute, second hands still rotate correctly and point to proper markers
 
 **Checkpoint**: Visual verification complete across all browsers and viewpoints - fix validated
 
 ### Regression Testing & Edge Cases
 
-- [ ] T029 [US1] Verify FR-007: Clock hands continue to function correctly - watch clock for 1 minute, verify second hand sweeps smoothly
-- [ ] T030 [US1] Verify FR-008: Visual appearance unchanged except positioning - compare marker size, color, style with pre-fix screenshots (should be identical except position)
-- [ ] T031 [US1] Test edge case: Multiple clocks simultaneously (5+ instances) - verify all maintain correct marker positioning
-- [ ] T032 [US1] Test edge case: Clock container resize - manually resize window while observing clocks, verify markers stay distributed
-- [ ] T033 [US1] Run performance check - open DevTools Performance tab, record 10 seconds, verify no frame drops or layout thrashing
-- [ ] T034 [US1] Check browser console for errors or warnings - should be clean with no new errors introduced
+- [x] T029 [US1] Verify FR-007: Clock hands continue to function correctly - watch clock for 1 minute, verify second hand sweeps smoothly
+- [x] T030 [US1] Verify FR-008: Visual appearance unchanged except positioning - compare marker size, color, style with pre-fix screenshots (should be identical except position)
+- [x] T031 [US1] Test edge case: Multiple clocks simultaneously (5+ instances) - verify all maintain correct marker positioning
+- [x] T032 [US1] Test edge case: Clock container resize - manually resize window while observing clocks, verify markers stay distributed
+- [x] T033 [US1] Run performance check - open DevTools Performance tab, record 10 seconds, verify no frame drops or layout thrashing
+- [x] T034 [US1] Check browser console for errors or warnings - should be clean with no new errors introduced
 
 **Checkpoint**: All edge cases verified, no regressions detected - User Story 1 fully validated
 
