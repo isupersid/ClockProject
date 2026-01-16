@@ -10,9 +10,9 @@ import type { City } from '../../src/types/City';
 describe('Clock Grid Integration - Marker Distribution', () => {
   let container: HTMLElement;
   const testCities: City[] = [
-    { id: 'city1', name: 'New York', country: 'USA', timezone: 'America/New_York' },
-    { id: 'city2', name: 'London', country: 'UK', timezone: 'Europe/London' },
-    { id: 'city3', name: 'Tokyo', country: 'Japan', timezone: 'Asia/Tokyo' },
+    { id: 'city1', name: 'New York', country: 'USA', timezone: 'America/New_York', utcOffset: 'UTC-5/UTC-4' },
+    { id: 'city2', name: 'London', country: 'UK', timezone: 'Europe/London', utcOffset: 'UTC+0/UTC+1' },
+    { id: 'city3', name: 'Tokyo', country: 'Japan', timezone: 'Asia/Tokyo', utcOffset: 'UTC+9' },
   ];
 
   beforeEach(() => {
@@ -26,7 +26,7 @@ describe('Clock Grid Integration - Marker Distribution', () => {
   it('should render markers distributed around clock face', () => {
     // Create a clock
     const clockElement = createClock({
-      city: testCities[0],
+      city: testCities[0]!,
       isDefault: true,
     });
     container.appendChild(clockElement);
@@ -48,16 +48,16 @@ describe('Clock Grid Integration - Marker Distribution', () => {
     // Verify markers are not stacked by checking rotation angles are different
     const rotations = transforms.map((transform) => {
       const match = transform.match(/rotate\((\d+)deg\)/);
-      return match ? parseInt(match[1]) : null;
+      return match ? parseInt(match[1]!) : null;
     });
 
     // Check we have 12 distinct rotation values
-    const uniqueRotations = new Set(rotations.filter(r => r !== null));
+    const uniqueRotations = new Set(rotations.filter((r): r is number => r !== null));
     expect(uniqueRotations.size).toBe(12);
 
     // Verify the rotations are at 30-degree intervals (0, 30, 60, ..., 330)
     const expectedRotations = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
-    const sortedRotations = Array.from(uniqueRotations).sort((a, b) => a! - b!);
+    const sortedRotations = Array.from(uniqueRotations).sort((a, b) => a - b);
 
     sortedRotations.forEach((rotation, index) => {
       expect(rotation).toBe(expectedRotations[index]);
@@ -75,7 +75,7 @@ describe('Clock Grid Integration - Marker Distribution', () => {
     });
 
     // Verify each clock has correctly distributed markers
-    clockElements.forEach((clockElement, clockIndex) => {
+    clockElements.forEach((clockElement) => {
       const markers = clockElement.querySelectorAll('.clock-marker');
       expect(markers.length).toBe(12);
 
@@ -91,7 +91,7 @@ describe('Clock Grid Integration - Marker Distribution', () => {
 
   it('should have markers positioned with correct CSS transform pattern', () => {
     const clockElement = createClock({
-      city: testCities[0],
+      city: testCities[0]!,
       isDefault: true,
     });
     container.appendChild(clockElement);

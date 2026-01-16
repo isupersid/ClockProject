@@ -14,6 +14,7 @@ describe('Clock Component - Marker Positioning', () => {
     name: 'Test City',
     country: 'Test Country',
     timezone: 'UTC',
+    utcOffset: 'UTC+0',
   };
 
   beforeEach(() => {
