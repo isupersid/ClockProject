@@ -108,11 +108,11 @@
 
 **Purpose**: Prepare changes for code review
 
-- [ ] T043 Write PR title: "fix: distribute clock markers around face (fixes stacking bug)"
-- [ ] T044 Write PR description including: bug description, root cause, solution approach, files changed, testing performed, before/after screenshots
-- [ ] T045 Add PR checklist: tests pass, linting passes, build succeeds, visual verification complete, cross-browser tested, no regressions
-- [ ] T046 Tag PR with labels: "bugfix", "visual", "tested"
-- [ ] T047 Create pull request from branch `002-fix-clock-markers` to main branch
+- [x] T043 Write PR title: "fix: distribute clock markers around face (fixes stacking bug)"
+- [x] T044 Write PR description including: bug description, root cause, solution approach, files changed, testing performed, before/after screenshots
+- [x] T045 Add PR checklist: tests pass, linting passes, build succeeds, visual verification complete, cross-browser tested, no regressions
+- [x] T046 Tag PR with labels: "bugfix", "visual", "tested"
+- [x] T047 Create pull request from branch `002-fix-clock-markers` to main branch
 - [ ] T048 Request code review from team member per constitution code review process
 
 **Checkpoint**: Pull request created and ready for review
