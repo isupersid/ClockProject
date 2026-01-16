@@ -211,9 +211,9 @@ button:active {
   width: 2px;
   height: 10px;
   background: var(--border-color);
-  top: 0;
+  top: 50%;
   left: 50%;
-  transform-origin: bottom center;
+  transform-origin: center top;
 }
 
 .clock-marker:nth-child(3n) {
