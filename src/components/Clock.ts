@@ -55,8 +55,8 @@ export function createClock(options: ClockOptions): HTMLElement {
   for (let i = 0; i < 12; i++) {
     const marker = document.createElement('div');
     marker.className = 'clock-marker';
-    // Position at center, offset to edge, then rotate around center
-    marker.style.transform = `translateX(-50%) translateY(-50%) translateY(-45%) rotate(${i * 30}deg)`;
+    // Rotate first around clock center, then translate outward to edge
+    marker.style.transform = `rotate(${i * 30}deg) translateY(-45%) translateX(-50%)`;
     clockFace.appendChild(marker);
   }
 
