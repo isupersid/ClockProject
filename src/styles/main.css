@@ -216,7 +216,7 @@ button:active {
   transform-origin: center calc(var(--clock-size) / 2 - 4px);
 }
 
-.clock-marker:nth-child(3n) {
+.clock-marker:nth-child(3n+1) {
   height: 15px;
   width: 3px;
   background: var(--primary-color);
