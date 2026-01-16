@@ -36,26 +36,26 @@
 
 > **CRITICAL**: Write these tests FIRST, ensure they FAIL before implementation
 
-- [ ] T004 [P] [US1] Create unit test file `tests/unit/Clock.test.ts` with test suite structure for Clock component
-- [ ] T005 [P] [US1] Write unit test "should create 12 clock markers" in `tests/unit/Clock.test.ts` to verify createClock() generates exactly 12 marker elements with class 'clock-marker'
-- [ ] T006 [P] [US1] Write unit test "should apply correct rotation angles to markers" in `tests/unit/Clock.test.ts` to verify each marker has transform containing rotate(0deg), rotate(30deg), rotate(60deg), ..., rotate(330deg)
-- [ ] T007 [P] [US1] Write unit test "should apply proper translate transform to markers" in `tests/unit/Clock.test.ts` to verify each marker transform starts with translate(-50%, 0)
-- [ ] T008 [US1] Create or update integration test file `tests/integration/ClockGrid.test.ts` with visual verification test suite
-- [ ] T009 [US1] Write integration test "should render markers distributed around clock face" in `tests/integration/ClockGrid.test.ts` to verify markers are not stacked by checking computed positions of all 12 markers
-- [ ] T010 [US1] Run test suite with `npm test` and verify all new tests FAIL (markers currently stacked) - document failure output
-- [ ] T011 [US1] Commit failing tests to git with message "test: add failing tests for clock marker positioning bug (TDD red phase)"
+- [x] T004 [P] [US1] Create unit test file `tests/unit/Clock.test.ts` with test suite structure for Clock component
+- [x] T005 [P] [US1] Write unit test "should create 12 clock markers" in `tests/unit/Clock.test.ts` to verify createClock() generates exactly 12 marker elements with class 'clock-marker'
+- [x] T006 [P] [US1] Write unit test "should apply correct rotation angles to markers" in `tests/unit/Clock.test.ts` to verify each marker has transform containing rotate(0deg), rotate(30deg), rotate(60deg), ..., rotate(330deg)
+- [x] T007 [P] [US1] Write unit test "should apply proper translate transform to markers" in `tests/unit/Clock.test.ts` to verify each marker transform starts with translate(-50%, 0)
+- [x] T008 [US1] Create or update integration test file `tests/integration/ClockGrid.test.ts` with visual verification test suite
+- [x] T009 [US1] Write integration test "should render markers distributed around clock face" in `tests/integration/ClockGrid.test.ts` to verify markers are not stacked by checking computed positions of all 12 markers
+- [x] T010 [US1] Run test suite with `npm test` and verify all new tests FAIL (markers currently stacked) - document failure output
+- [x] T011 [US1] Commit failing tests to git with message "test: add failing tests for clock marker positioning bug (TDD red phase)"
 
 **Checkpoint**: All tests written and verified to fail - ready for implementation (TDD red phase complete)
 
 ### Implementation for User Story 1 (TDD - Green Phase)
 
-- [ ] T012 [US1] Update CSS marker positioning in `src/styles/main.css` lines 209-216: Add `top: 0;` to `.clock-marker` rule to position markers at top edge of clock face
-- [ ] T013 [US1] Update CSS transform-origin in `src/styles/main.css` lines 209-216: Keep or verify `transform-origin: center bottom;` is set correctly for rotation around marker bottom
-- [ ] T014 [US1] Update JavaScript marker transform in `src/components/Clock.ts` line 58: Change from `translateX(-50%) rotate(${i * 30}deg)` to `translate(-50%, 0) rotate(${i * 30}deg)`
-- [ ] T015 [US1] Add inline code comment above line 58 in `src/components/Clock.ts` explaining the transform: "Center marker horizontally, then rotate around its bottom point (clock center)"
-- [ ] T016 [US1] Run test suite with `npm test` and verify all tests now PASS (markers distributed correctly)
-- [ ] T017 [US1] Start dev server with `npm run dev` and perform visual inspection per quickstart.md Quick Verification section to confirm markers are distributed
-- [ ] T018 [US1] Commit implementation changes to git with message "fix: correct clock marker positioning to distribute around clock face"
+- [x] T012 [US1] Update CSS marker positioning in `src/styles/main.css` lines 209-216: Add `top: 0;` to `.clock-marker` rule to position markers at top edge of clock face
+- [x] T013 [US1] Update CSS transform-origin in `src/styles/main.css` lines 209-216: Keep or verify `transform-origin: center bottom;` is set correctly for rotation around marker bottom
+- [x] T014 [US1] Update JavaScript marker transform in `src/components/Clock.ts` line 58: Change from `translateX(-50%) rotate(${i * 30}deg)` to `translate(-50%, 0) rotate(${i * 30}deg)`
+- [x] T015 [US1] Add inline code comment above line 58 in `src/components/Clock.ts` explaining the transform: "Center marker horizontally, then rotate around its bottom point (clock center)"
+- [x] T016 [US1] Run test suite with `npm test` and verify all tests now PASS (markers distributed correctly)
+- [x] T017 [US1] Start dev server with `npm run dev` and perform visual inspection per quickstart.md Quick Verification section to confirm markers are distributed
+- [x] T018 [US1] Commit implementation changes to git with message "fix: correct clock marker positioning to distribute around clock face"
 
 **Checkpoint**: All tests passing, visual inspection confirms fix - User Story 1 complete (TDD green phase)
 
