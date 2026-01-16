@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git fetch:*)",
+      "Bash(if [ -d \"specs\" ])",
+      "Bash(then ls -d specs/[0-9]*-world-clock)",
+      "Bash(else echo \"No specs directory exists\")",
+      "Bash(fi)",
+      "Bash(.specify/scripts/powershell/create-new-feature.ps1 -Json \"Create a website to show times from various cities in the world\" -Number 1 -ShortName \"world-clock\")",
+      "Bash(powershell.exe -File .specify/scripts/powershell/create-new-feature.ps1 -Json \"Create a website to show times from various cities in the world\" -Number 1 -ShortName \"world-clock\")",
+      "Bash(powershell.exe -File .specify/scripts/powershell/check-prerequisites.ps1 -Json -PathsOnly)",
+      "Bash(powershell.exe -File .specify/scripts/powershell/check-prerequisites.ps1 -Json)",
+      "Bash(npm install:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run dev:*)",
+      "Bash(npx playwright test)",
+      "Bash(npx playwright install)",
+      "Bash(npm run build:*)",
+      "Bash(npx playwright test:*)",
+      "Bash(netstat:*)",
+      "Bash(taskkill:*)",
+      "Bash(npx ts-node:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx vitest:*)",
+      "Bash(npm run test:e2e:*)",
+      "Bash(git init:*)"
+    ]
+  }
+}

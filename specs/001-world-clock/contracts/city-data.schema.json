@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clockproject.local/schemas/city-data.schema.json",
+  "title": "City Data Schema",
+  "description": "Schema for city timezone data used in World Clock Website",
+  "type": "object",
+  "properties": {
+    "cities": {
+      "type": "array",
+      "description": "Array of city objects with timezone information",
+      "minItems": 50,
+      "items": {
+        "$ref": "#/$defs/city"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": ["cities"],
+  "$defs": {
+    "city": {
+      "type": "object",
+      "description": "A single city with timezone metadata",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier (lowercase, underscores)",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "examples": ["new_york", "london", "tokyo"]
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name for the city",
+          "minLength": 1,
+          "maxLength": 100,
+          "examples": ["New York", "London", "Tokyo"]
+        },
+        "timezone": {
+          "type": "string",
+          "description": "IANA timezone identifier",
+          "pattern": "^[A-Za-z_]+/[A-Za-z_]+(/[A-Za-z_]+)?$",
+          "examples": ["America/New_York", "Europe/London", "Asia/Tokyo"]
+        },
+        "utcOffset": {
+          "type": "string",
+          "description": "UTC offset including DST variant (format: UTC±N/UTC±N)",
+          "pattern": "^UTC[+-]\\d{1,2}(/UTC[+-]\\d{1,2})?$",
+          "examples": ["UTC-5/UTC-4", "UTC+0/UTC+1", "UTC+9"]
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name for grouping and filtering",
+          "minLength": 1,
+          "maxLength": 100,
+          "examples": ["United States", "United Kingdom", "Japan"]
+        }
+      },
+      "required": ["id", "name", "timezone", "utcOffset", "country"],
+      "additionalProperties": false
+    }
+  },
+  "examples": [
+    {
+      "cities": [
+        {
+          "id": "new_york",
+          "name": "New York",
+          "timezone": "America/New_York",
+          "utcOffset": "UTC-5/UTC-4",
+          "country": "United States"
+        },
+        {
+          "id": "london",
+          "name": "London",
+          "timezone": "Europe/London",
+          "utcOffset": "UTC+0/UTC+1",
+          "country": "United Kingdom"
+        },
+        {
+          "id": "tokyo",
+          "name": "Tokyo",
+          "timezone": "Asia/Tokyo",
+          "utcOffset": "UTC+9",
+          "country": "Japan"
+        }
+      ]
+    }
+  ]
+}
